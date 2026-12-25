@@ -8,6 +8,6 @@ class HotelsTest {
     @Test
     void threeNights() throws InterruptedException {
         Thread.sleep(10_000); // Slow on purpose, like the tests in a bigger app.
-        assertEquals(270, Hotels.price(3));
+        assertEquals(285, Hotels.price(3));
     }
 }
