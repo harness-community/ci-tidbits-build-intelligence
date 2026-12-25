@@ -1,0 +1,40 @@
+pipeline:
+  name: Build Intelligence
+  identifier: Build_Intelligence
+  # Change these two to your own organization and project.
+  orgIdentifier: Playground
+  projectIdentifier: tidbits
+  properties:
+    ci:
+      codebase:
+        # Your GitHub connector, and your copy of this repo.
+        # The README explains what goes in repoName.
+        connectorRef: Github_Public
+        repoName: harness-community/ci-tidbits-build-intelligence
+        build: <+input>
+  stages:
+    - stage:
+        name: Build
+        identifier: build
+        type: CI
+        spec:
+          cloneCodebase: true
+          # Keeps what Gradle builds, and brings it back for unchanged modules.
+          buildIntelligence:
+            enabled: true
+          platform:
+            os: Linux
+            arch: Amd64
+          runtime:
+            type: Cloud
+            spec: {}
+          execution:
+            steps:
+              - step:
+                  name: Build and Test
+                  identifier: build_and_test
+                  type: Run
+                  spec:
+                    shell: Bash
+                    # --profile lets Harness show how much time you saved.
+                    command: gradle build --profile

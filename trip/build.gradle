@@ -1,0 +1,6 @@
+// This module uses the other three, so a change in any of them matters here.
+dependencies {
+    implementation project(':flights')
+    implementation project(':hotels')
+    implementation project(':cars')
+}
